@@ -862,6 +862,11 @@ paths:
                     - groupIds
                     - recipientAddress
                     - scope
+                  description: >-
+                    bucket_policy::add_viewer (`read`) or add_editor (`readwrite`) for
+                    `recipientAddress` on each group. An API key needs the key_admin scope, and may
+                    only name the service signer of an active or registering API key in its own
+                    space, with a scope that key has; anything else is a 403.
                   properties:
                     kind:
                       type: string
@@ -906,6 +911,11 @@ paths:
                   required:
                     - kind
                     - bucketId
+                  description: >-
+                    bucket_policy::create_and_share_bucket_group — creates the bucket group for the
+                    caller's own pending reservation. Session-only: an API key creates a private
+                    bucket through POST /spaces/{id}/buckets and /buckets/{id}/finalize, whose
+                    transaction also grants the space owner and drops the key's admin roles.
                   properties:
                     kind:
                       type: string
